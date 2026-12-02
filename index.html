@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Naga Sravya Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE casual and warm: a friendly personal site with real numbers underneath
+   IDEA a day in the life, drawn like a picture-book street of the teams Sravya works with
+   PICTURE animated scene: Sravya runs between tier 1 and tier 2 stakeholders solving problems; below, a live campaign-to-collections pipeline
+   COLOUR sunny butter hero, white and soft lavender sections, coral for Sravya and results, mint for solved and revenue, deep plum ink
+   TYPE Fredoka (rounded, casual) + Nunito
+   LAYOUT hello title and peek prompt across the top, scene full width beneath with meter; phone stacks title, prompt, scene (2 columns), meter */
+:root{color-scheme:light;--bg:#ffffff;--sun:#fff1c9;--lav:#f3efff;--peach:#ffe6df;--mintbg:#dff6ec;--ink:#2b2340;--mute:#5f5873;--coral:#ff6b5b;--mint:#2fb985;--purple:#7c6cf2;--line:#e7e1f3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,50px)}
+h3{font-size:21px;line-height:1.25;font-weight:500}
+p{margin:0}
+a{color:var(--purple)}
+.band{padding-block:clamp(44px,6vw,90px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mute);max-width:64ch}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:Fredoka,sans-serif;font-weight:600;font-size:20px;margin-right:auto}
+nav .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav .links a{color:var(--ink);text-decoration:none;padding:9px 12px;border-radius:99px;font-size:15px;font-weight:600;white-space:nowrap}
+nav .links a:hover,nav .links a:focus-visible{background:var(--lav)}
+.hero{background:#fff;padding-top:clamp(28px,4vw,48px)}
+.hi .lead{margin-top:14px}
+.down{display:inline-flex;align-items:center;gap:12px;margin-top:22px;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px}
+.down svg{width:40px;height:40px;padding:8px;border-radius:50%;background:var(--coral);color:#fff;flex:none;animation:bounce 1.6s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateY(6px)}}
+.hi h1{font-size:clamp(44px,6.6vw,84px);line-height:1}
+.tag{font-family:Fredoka,sans-serif;font-size:clamp(20px,2.2vw,27px);font-weight:500;margin-top:12px}
+.tag span{color:var(--coral)}
+.scene{position:relative;height:330px;margin-top:18px;border-radius:28px;background:#fff;border:2px solid var(--line);overflow:hidden}
+.scene text.tl{font-size:13px;font-weight:700}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene text{font:600 14px Nunito,sans-serif;fill:var(--ink)}
+.scene .cap{font:600 15px Fredoka,Nunito,sans-serif;fill:var(--purple)}
+.scene .team{cursor:pointer}
+.scene .team:focus{outline:none}
+.scene .team:focus-visible rect.desk,.scene .team:hover rect.desk{stroke:var(--ink);stroke-width:2}
+.cloud{animation:drift 26s ease-in-out infinite alternate}
+.cloud.c2{animation-duration:34s}
+@keyframes drift{to{transform:translateX(60px)}}
+.now{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.now .card{background:var(--lav);border-radius:20px;padding:18px 22px}
+.now .lbl{font-size:14px;font-weight:700;color:var(--mute)}
+.now h3{margin:4px 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font:700 13px Nunito,sans-serif;color:#fff;border-radius:99px;padding:3px 10px}
+.now ul{margin:0;padding-left:20px;color:#4d4560;font-size:15px;display:grid;gap:6px}
+.now .key{margin-top:12px;background:#fff;border-radius:12px;padding:8px 12px;font-size:15px}
+.now .key b{color:var(--coral)}
+.scene .room{font:600 14px Fredoka,Nunito,sans-serif}
+.scene .hit{cursor:pointer}
+.scene .ait{font:700 10px Nunito,sans-serif;fill:#fff}
+.scene .aitask{font:700 11.5px Nunito,sans-serif}
+.scene .halo{opacity:.45;transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite}
+.scene .spin{transform-box:fill-box;transform-origin:center;animation:spin 5s linear infinite}
+@keyframes pulse{50%{transform:scale(1.25);opacity:.15}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scene .hit:focus{outline:none}
+.scene .hit:focus-visible{stroke:var(--purple);stroke-width:3}
+.now ul.chk{list-style:none;padding-left:0}
+.chk li{position:relative;padding-left:30px}
+.chk li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:5px;border:2px solid #b8b0d4;background:#fff}
+.chk li.ok{color:var(--ink)}
+.chk li.ok::before{background:var(--mint);border-color:var(--mint)}
+.chk li.ok::after{content:"";position:absolute;left:6px;top:6px;width:5px;height:9px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.links2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill.li,.btn.li{background:#0a66c2;color:#fff;border-color:#0a66c2;text-decoration:none;display:inline-flex;align-items:center}
+.meter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-content:center;background:#fff;border-radius:20px;padding:18px 22px;border:2px solid var(--line)}
+.meter .bar{grid-column:1/-1;grid-row:2}
+.meter span{font-weight:700}
+.bar{height:16px;border-radius:99px;background:var(--lav);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--coral));border-radius:99px;transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+.meter b{font-family:Fredoka,sans-serif;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.meter small{grid-column:1/-1;color:var(--mute);font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.figs div{background:#f7f5ff;border-radius:20px;padding:16px 18px}
+.num{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(36px,4vw,52px);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--coral)}
+.figs span{display:block;color:var(--mute);font-size:15px;margin-top:8px;line-height:1.4}
+.pipe{position:relative;height:460px;margin-top:28px;border-radius:28px;background:radial-gradient(110% 90% at 45% 50%,#ffffff,var(--lav) 75%);border:2px solid var(--line);overflow:hidden}
+.pipe svg{position:absolute;inset:0;width:100%;height:100%}
+.pipe text{font:700 14px Nunito,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#f9f7ff;stroke-width:5px}
+.pipe text.sub{font-weight:600;font-size:13px;fill:var(--mute)}
+.pipe .node{cursor:pointer}
+.pipe .node:focus{outline:none}
+.pipe .node circle.ring{opacity:0}
+.pipe .node:focus-visible circle.ring,.pipe .node.on circle.ring{opacity:1}
+.legend{position:absolute;right:18px;bottom:12px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid #a99cf5;vertical-align:middle;margin-right:6px}
+.legend i.d{border-top:3px dashed var(--mint)}
+.flow{display:none;margin-top:24px}
+.flow button{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 14px;min-height:44px;cursor:pointer}
+.flow button.on{border-color:var(--coral)}
+.flow button b{display:block;font-family:Fredoka,sans-serif;font-weight:500;font-size:17px}
+.flow button span{font-size:14px;color:var(--mute)}
+.flow .dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:5px}
+.flow .col{display:grid;gap:10px}
+.flow .arrow{height:18px;margin-left:20px;border-left:3px solid #c9c0f5}
+.flow .lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.flow .lane{display:grid;gap:10px;align-content:start}
+.flow .lane p{font-size:13px;font-weight:700;color:var(--mute)}
+.flow .lane.bill .arrow{border-left-style:dashed;border-color:var(--mint)}
+.buckets{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.buckets button{font:700 15px Nunito,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:99px;padding:9px 16px;min-height:44px;cursor:pointer;transition:.2s}
+.buckets button:hover{border-color:var(--purple)}
+.buckets button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.panel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:16px;padding:clamp(22px,3vw,40px);border-radius:28px;background:var(--peach)}
+.panel.flash{animation:pop .45s ease}
+@keyframes pop{from{opacity:.4;transform:translateY(8px)}}
+.panel blockquote{margin:0;font-family:Fredoka,sans-serif;font-weight:500;font-size:clamp(26px,3.2vw,40px);line-height:1.15;text-wrap:balance}
+.panel .so{margin-top:18px;color:#4d4560;max-width:58ch}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:22px}
+.three div{background:#fff;border-radius:18px;padding:14px 16px}
+.three .num{font-size:clamp(30px,3.2vw,42px)}
+.three span{display:block;font-size:14px;margin-top:6px;line-height:1.4;color:var(--mute)}
+.ex{background:#fff;border-radius:22px;padding:24px;box-shadow:0 18px 40px -24px rgba(43,35,64,.45);position:relative;transform:rotate(-1.5deg);transition:transform .4s}
+.ex:hover{transform:rotate(0) translateY(-4px)}
+.ex header{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid var(--peach);padding-bottom:12px;margin-bottom:6px;flex-wrap:wrap}
+.ex header b{font-family:Fredoka,sans-serif;font-size:22px;font-weight:600}
+.ex small{color:var(--mute);font-size:13px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:2px dashed #f4ece9;font-size:15px}
+.row em{font-style:normal;white-space:nowrap;font-weight:700;color:var(--mint)}
+.row em.w{color:#c27a00}
+.stamp{position:absolute;right:20px;bottom:16px;border:3px solid var(--coral);color:var(--coral);font:600 20px Fredoka,sans-serif;padding:2px 12px;border-radius:10px;transform:rotate(-10deg);background:#fff}
+.ex .foot{margin-top:12px;font-size:14px;color:var(--mute);padding-right:110px}
+.ex .row{animation:slide .45s ease backwards}
+.ex .row:nth-of-type(2){animation-delay:.15s}.ex .row:nth-of-type(3){animation-delay:.3s}.ex .row:nth-of-type(4){animation-delay:.45s}.ex .row:nth-of-type(5){animation-delay:.6s}.ex .row:nth-of-type(6){animation-delay:.75s}.ex .row:nth-of-type(7){animation-delay:.9s}
+.ex .stamp{animation:stamp .45s cubic-bezier(.3,1.6,.5,1) .9s backwards}
+@keyframes slide{from{opacity:0;transform:translateX(-14px)}}
+@keyframes stamp{from{opacity:0;transform:rotate(-10deg) scale(2.2)}}
+.soon{background:var(--lav)}
+.soon .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap}
+.soon h2{font-size:clamp(26px,3vw,36px)}
+.soon p{color:var(--mute);margin-top:8px}
+.pill{font-family:Fredoka,sans-serif;font-size:20px;color:var(--ink);text-decoration:none;background:#fff;border-radius:99px;padding:12px 22px;border:2px solid var(--purple);overflow-wrap:anywhere}
+.ai .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.stack{display:grid;gap:10px}
+.layer{border-radius:18px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;transition:transform .3s}
+.layer:hover{transform:translateX(8px)}
+.layer b{font-family:Fredoka,sans-serif;font-weight:500;font-size:19px}
+.layer span{font-size:14px;text-align:right}
+.l1{background:var(--lav);margin-inline:0}
+.l2{background:#ddd6ff;margin-inline:4%}
+.l3{background:#b9adfb;margin-inline:8%}
+.l4{background:var(--coral);color:#fff;margin-inline:12%}
+.base{border:2px dashed #b9adfb;border-radius:18px;padding:14px 20px;text-align:center;color:var(--mute);font-size:14px}
+.pts{display:grid;gap:16px;margin-top:22px}
+.pts p{color:var(--mute)}
+.pts b{color:var(--ink)}
+.pathsec{background:var(--lav)}
+.path{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+.path::before{content:"";position:absolute;left:0;right:0;top:10px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--purple),var(--coral))}
+.step{position:relative;padding-top:36px}
+.step::before{content:"";position:absolute;top:0;left:0;width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--coral)}
+.step .yr{font-size:15px;color:var(--coral);font-weight:700;white-space:nowrap}
+.step h3{margin:6px 0 8px}
+.step p{color:var(--mute);font-size:15px}
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.ways div{background:#fff;border-radius:22px;padding:20px}
+.ways h3{margin-bottom:6px}
+.ways p{color:#4d4560;font-size:15px}
+.ways svg{width:44px;height:44px;margin-bottom:10px}
+.comm{background:var(--mintbg)}
+.comm .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.blog{display:block;background:#fff;border-radius:26px;padding:14px;text-decoration:none;color:var(--ink);box-shadow:0 18px 40px -26px rgba(43,35,64,.5);transform:rotate(-1.5deg);transition:transform .3s}
+.blog:hover{transform:rotate(0) translateY(-4px)}
+.blog svg{display:block;width:100%;height:auto}
+.blog div{padding:14px 8px 6px}
+.bt{font:600 24px Fredoka,Nunito,sans-serif}
+.bs{color:var(--mute);font-size:15px}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.4s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scale(.92,1.06) rotate(2deg)}}
+.list a{color:#18855e;font-weight:700}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.links2 .pill{font:700 16px Nunito,sans-serif;padding:10px 22px;min-height:44px;display:inline-flex;align-items:center}
+.list div{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:2px solid #c6ecdc}
+.list b{color:#18855e}
+.list p{color:#4d4560}
+.contact{background:var(--lav)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
+.contact h2{font-size:clamp(34px,5vw,62px)}
+.cta{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.mail{font-family:Fredoka,sans-serif;font-size:clamp(20px,2.4vw,28px);color:var(--ink);text-decoration:none;border-bottom:3px solid var(--coral);overflow-wrap:anywhere}
+.btn{font:700 16px Nunito,sans-serif;background:var(--coral);color:#fff;border:0;border-radius:99px;padding:12px 24px;min-height:44px;cursor:pointer}
+.edu{color:#4d4560}
+footer{background:var(--ink);color:#e9e4f5;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px max(5vw,16px)}
+.hidden{}.tools .tcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.tc{background:#fff;border:2px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:transform .3s,box-shadow .3s}
+.tc:hover{transform:translateY(-5px);box-shadow:0 16px 30px -20px rgba(43,35,64,.5)}
+.tc .tv{width:100%;height:auto;display:block}
+.tc .st{font-size:13px;font-weight:700;color:var(--purple)}
+.tc h3{font-size:24px;font-weight:600}
+.tc .sub{color:var(--coral);font-weight:700;font-size:15px;margin-top:-6px}
+.tc p{font-size:15px;color:#4d4560}
+.tc p b{color:var(--ink)}
+.imp{margin:4px 0 0;padding:12px 14px 12px 32px;background:#f7f5ff;border-radius:14px;font-size:15px;display:grid;gap:6px}
+.imp b{color:var(--coral)}
+.runner{offset-path:path("M40,45 H220");animation:run 2.6s ease-in-out infinite}
+@keyframes run{from{offset-distance:0%}to{offset-distance:100%}}
+.stampy{animation:thump 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes thump{0%,60%{opacity:0;transform:scale(1.6)}72%,100%{opacity:1;transform:scale(1)}}
+.bars rect{transform-box:fill-box;transform-origin:bottom;animation:grow 2.8s ease-in-out infinite alternate}
+.bars rect:nth-child(2){animation-delay:.3s}.bars rect:nth-child(3){animation-delay:.6s}.bars rect:nth-child(4){animation-delay:.9s}
+@keyframes grow{from{transform:scaleY(.55)}}
+@media(max-width:900px){.tools .tcards{grid-template-columns:minmax(0,1fr)}.now,.ai .grid,.comm .grid,.contact .wrap,.panel{grid-template-columns:minmax(0,1fr)}.figs,.ways{grid-template-columns:repeat(2,minmax(0,1fr))}.blog{max-width:420px}}
+@media(max-width:819px){.pipe{display:none}.flow{display:block}}
+@media(max-width:640px){.scene{height:830px}.path{grid-template-columns:minmax(0,1fr)}.path::before{left:10px;right:auto;top:0;bottom:0;width:4px;height:auto}.step{padding-top:0;padding-left:40px}.ways{grid-template-columns:minmax(0,1fr)}.list div{grid-template-columns:minmax(0,1fr);gap:2px}.layer{flex-direction:column;align-items:flex-start}.layer span{text-align:left}nav .links{width:100%}}
+@media(max-width:420px){.figs{grid-template-columns:minmax(0,1fr)}.flow .lanes{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Naga Sravya</b><div class="links"><a href="#day">My day</a><a href="#pipeline">How it connects</a><a href="#ai">Data and AI</a><a href="#tools">AI tools</a><a href="#path">Path</a><a href="#community">Community</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="band hero" id="day"><div class="wrap">
+  <div class="hi">
+    <h1>Hey, I'm Naga Sravya</h1>
+    <p class="tag">Technical data product manager <span>(ad tech · AI tools · data platforms · billing)</span></p>
+    <p class="lead">My day sits where ad-tech data infrastructure, automated billing and partner integrations meet. I turn client and C-suite needs into scalable data products, and make sure every dollar delivered gets billed and collected.</p>
+  </div>
+  <a class="down" href="#scene"><span>Step inside a typical day on my most recent project at Madhive, room by room</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+  <div class="scene" id="scene"><svg id="town" role="img" aria-label="Animated scene: Sravya, in a light blue suit, moves room to room through her day: the client room, her own desk for focus time (PRDs, roadmap, AI tools), the boardroom with executives and Finance, the engineering and data science lab, Legal and partners, and billing and RevOps. In each room a wall checklist gets ticked off as she works."></svg></div>
+  <div class="now">
+    <div class="card" id="nowc" aria-live="polite"></div>
+    <div class="meter"><span>Value built today</span><div class="bar"><i id="bar"></i></div><b id="solved">0 of 21 checklist items done</b><small>Tap any room to send me there next.</small></div>
+  </div>
+
+  <div class="figs">
+    <div><p class="num" data-to="50" data-pre="~" data-suf="%">~50%</p><span>lower data processing cost after moving to GCP</span></div>
+    <div><p class="num" data-to="98" data-suf="%">98%</p><span>of manual RevOps billing work automated away</span></div>
+    <div><p class="num" data-to="29" data-suf="%">29%</p><span>YoY growth in display and social product revenue</span></div>
+    <div><p class="num" data-to="75" data-suf="+">75+</p><span>product features shipped in 2026 at 90% roadmap delivery</span></div>
+  </div>
+</div></header>
+
+<section class="band" id="pipeline"><div class="wrap">
+  <h2>How my work connects</h2>
+  <p class="lead" style="margin-top:12px">A client launches a campaign. It runs across DSPs, data comes back, and we turn it into trusted data, products clients use, and invoices that get collected. Tap any part to see what I do there.</p>
+  <div class="pipe"><svg id="pipe" role="img" aria-label="Animated flow: a client campaign runs on DSPs; DSP data and special metrics pass data guardrails and processing; processed data feeds LLM systems and data features shown on client dashboards and feeds, and, on a dotted line, billing rules and dry runs, NetSuite invoices, and collected versus invoiced tracking"></svg>
+    <div class="legend"><span><i></i>Data and products</span><span><i class="d"></i>Billing</span></div></div>
+  <div class="flow" id="flow"></div>
+  <div class="buckets" id="buckets" role="group" aria-label="Parts of my work"></div>
+  <div class="panel" id="panel" aria-live="polite"></div>
+</div></section>
+
+<section class="band soon" id="work"><div class="wrap">
+  <div><h2>Want to know more about how I worked on each project?</h2><p>For the detailed story behind each project, get in touch.</p></div>
+  <div class="links2"><a class="pill" href="mailto:cvnagasravya@gmail.com">cvnagasravya@gmail.com</a><a class="pill li" href="https://www.linkedin.com/search/results/people/?keywords=Naga%20Sravya">LinkedIn</a></div>
+</div></section>
+
+<section class="band ai" id="ai"><div class="wrap grid">
+  <div>
+    <h2>Data is the backbone of every AI system</h2>
+    <p class="lead" style="margin-top:16px">LLMs, ML insights and every future feature are only as good as the data underneath. Building strong data foundations is what I do best, and it is why my AI work ships.</p>
+    <div class="pts">
+      <p><b>LLM systems at Madhive.</b> I help build LLM systems and use them to build data products, including identity and ACR measurement.</p>
+      <p><b>AI agents and local LLMs.</b> Integrated cloud-native AI agent tools with local LLMs into core data systems, removing infra bottlenecks so new data features ship faster.</p>
+      <p><b>ML on ACR data.</b> Deployed models on ACR, user-behavior and system-log data that lifted reporting dashboard adoption by 12%.</p>
+    </div>
+  </div>
+  <div class="stack" aria-label="Data foundation stack">
+    <div class="layer l4"><b>AI agents and LLMs</b><span>faster feature velocity</span></div>
+    <div class="layer l3"><b>ML insights</b><span>ACR, behavior, logs</span></div>
+    <div class="layer l2"><b>Data products</b><span>dashboards, identity, ACR metric</span></div>
+    <div class="layer l1"><b>Trusted data layer</b><span>GCP, schema validation, guardrails</span></div>
+    <div class="base">Raw signals from DSPs (Madhive, TTD, GAM, DV360, Facebook, Instagram, Simpli.fi), ACR, InMarket and Adsquare</div>
+  </div>
+</div></section>
+
+<section class="band tools" id="tools"><div class="wrap">
+  <h2>AI I've put to work</h2>
+  <p class="lead" style="margin-top:12px">Three AI and automation products I defined and drove at Madhive, from first-line triage to month-end billing to the numbers leaders look at.</p>
+  <div class="tcards">
+    <article class="tc">
+      <svg class="tv" viewBox="0 0 260 90" aria-hidden="true"><rect width="260" height="90" rx="14" fill="#f3efff"/><path d="M40,45 H220" stroke="#c9bff7" stroke-width="3" stroke-dasharray="5 6"/><circle cx="40" cy="45" r="14" fill="#ff6b5b"/><text x="40" y="50" text-anchor="middle" style="fill:#fff;font:700 15px Nunito">!</text><circle cx="130" cy="45" r="20" fill="#7c6cf2"/><text x="130" y="50" text-anchor="middle" style="fill:#fff;font:700 12px Nunito">AI</text><circle cx="220" cy="45" r="14" fill="#2fb985"/><path d="M213,45 l5,5 l9,-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle class="runner" r="5" fill="#2b2340"/></svg>
+      <p class="st">Client-ready December 2026</p>
+      <h3>First Responder Agent</h3>
+      <p class="sub">AI triage for data pipelines</p>
+      <p><b>What it does.</b> Every guardrail failure or pipeline alert goes to the agent first. It diagnoses the likely root cause, maps the impact on client feeds, reports and billing, sets urgency, and routes a summary with evidence to the right engineer. People step in only after triage, and they can see the agent's reasoning.</p>
+      <p><b>My role.</b> Defined the product, sized its value and the outcome it's measured against, set the plan, and owned delivery as product owner with engineering, tied to our data guardrail framework.</p>
+      <ul class="imp"><li><b>~80%</b> fewer pipeline bugs reaching the team (target)</li><li><b>5 → 1</b> people needed for bug analysis (target)</li><li>Data errors caught before they reach invoices and client reports</li></ul>
+    </article>
+    <article class="tc">
+      <svg class="tv" viewBox="0 0 260 90" aria-hidden="true"><rect width="260" height="90" rx="14" fill="#e1f4e9"/><g transform="translate(60,16)"><rect x="8" y="8" width="54" height="64" rx="5" fill="#fff" stroke="#c6ecdc" stroke-width="2"/><rect width="54" height="64" rx="5" fill="#fff" stroke="#1f8a5f" stroke-width="2"/><path d="M10,14 h30 M10,24 h34 M10,34 h24 M10,44 h30" stroke="#1f8a5f" stroke-width="3" stroke-linecap="round"/></g><g class="stampy"><rect x="140" y="30" width="70" height="28" rx="6" fill="#fff" stroke="#ff6b5b" stroke-width="2.5" transform="rotate(-8 175 44)"/><text x="175" y="49" text-anchor="middle" transform="rotate(-8 175 44)" style="fill:#ff6b5b;font:600 14px Fredoka,Nunito">Approved</text></g></svg>
+      <p class="st">Available December 2026</p>
+      <h3>Tally IQ</h3>
+      <p class="sub">Billing operations in one place, with an AI assistant</p>
+      <p><b>What it does.</b> RevOps and Finance generate, preview, correct and approve invoices in one tool on top of the billing engine. A Dry Run Studio previews make-goods and fees before anything posts, reconciliation flags ledger mismatches, a template builder lets RevOps design invoice formats, and BillGenie is a chat assistant for Finance.</p>
+      <p><b>My role.</b> Defined the product, ran discovery with Finance and RevOps, set Q4 vs later priorities, built the value model for leadership updates, and wrote and sequenced the stories with billing engineering.</p>
+      <ul class="imp"><li><b>5–10 → 2–5 days</b> monthly invoice cycle, aiming for 2</li><li>Invoices go out sooner, so cash comes in sooner</li><li>RevOps adjusts billing without engineering tickets, and every action is audited</li></ul>
+    </article>
+    <article class="tc">
+      <svg class="tv" viewBox="0 0 260 90" aria-hidden="true"><rect width="260" height="90" rx="14" fill="#fdf3d6"/><g class="bars"><rect x="40" y="46" width="16" height="30" rx="3" fill="#e8a800"/><rect x="64" y="34" width="16" height="42" rx="3" fill="#e8a800"/><rect x="88" y="24" width="16" height="52" rx="3" fill="#ff6b5b"/><rect x="112" y="40" width="16" height="36" rx="3" fill="#e8a800"/></g><rect x="150" y="22" width="76" height="46" rx="10" fill="#fff" stroke="#a87400" stroke-width="2"/><path d="M162,36 h40 M162,46 h52 M162,56 h30" stroke="#a87400" stroke-width="3" stroke-linecap="round"/></svg>
+      <p class="st">Executive revenue dashboards</p>
+      <h3>SpendIQ</h3>
+      <p class="sub">Spend, conversions and smart recommendations</p>
+      <p><b>What it does.</b> Leaders and advertisers see spend, conversions, blended CPA and active products by station and product, this month or year to date. Smart insights from a deal-intelligence engine flag opportunities, like being on pace for the next volume tier, and clients can propose budget changes that go to their account team for approval.</p>
+      <ul class="imp"><li>Spend and conversions by product, in one view</li><li>Recommendations that turn spend data into next steps</li><li>Budget changes proposed and approved in the same place</li></ul>
+    </article>
+  </div>
+</div></section>
+<section class="band pathsec" id="path"><div class="wrap">
+  <h2>I learned to break products so customers never would. Now I imagine them before they exist.</h2>
+  <p class="lead" style="margin-top:14px">I'm a product manager with an engineering background. As a QA engineer, my job was to find every way a product could break before it reached a customer's hands, and I still think that way. Product is what I love most: long before anyone writes code, I'm picturing the product, shaping it in my head and writing it down until the whole team can see it too.</p>
+  <div class="path">
+    <div class="step"><p class="yr">2016</p><h3>M.S. Computer Science</h3><p>California State University, East Bay. Later certified as a Scrum Product Owner (CSPO) and CCNA.</p></div>
+    <div class="step"><p class="yr">2017 – 2019</p><h3>Lead SDET, Fitbit and Hulu</h3><p>Built UI automation frameworks in Java and Swift and firmware performance scripts in Python, keeping playback at 99.9% stability for millions of users.</p></div>
+    <div class="step"><p class="yr">2019</p><h3>Business Systems Analyst, Clinovo</h3><p>Ran UX and UI A/B tests on a healthcare recruitment platform that raised candidate engagement 25%, and turned stakeholder feedback into a backlog for a 6-engineer team.</p></div>
+    <div class="step"><p class="yr">2021 – 2026</p><h3>Data Product Manager, Madhive</h3><p>Data platforms, DSP integrations, data feature products, billing tools and LLM-powered data products.</p></div>
+  </div>
+  <div class="ways">
+    <div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4 37 10v11c0 9-6 15-15 19C13 36 7 30 7 21V10Z" fill="#fff1c9" stroke="#2b2340" stroke-width="2.5"/><path d="m15 22 5 5 9-10" fill="none" stroke="#ff6b5b" stroke-width="3" stroke-linecap="round"/></svg><h3>Customer first</h3><p>Quality and guardrails are a promise to the customer. I learned that writing tests, and I still plan launches around it.</p></div>
+    <div><svg viewBox="0 0 44 44" aria-hidden="true"><ellipse cx="22" cy="11" rx="14" ry="5" fill="#f3efff" stroke="#2b2340" stroke-width="2.5"/><path d="M8 11v22c0 3 6 5 14 5s14-2 14-5V11M8 22c0 3 6 5 14 5s14-2 14-5" fill="none" stroke="#7c6cf2" stroke-width="2.5"/></svg><h3>Data you can trust</h3><p>Schema validation, lineage and quality checks come first, so dashboards, invoices and models agree.</p></div>
+    <div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 12h20a6 6 0 0 1 0 12H14l-6 6V12Z" fill="#ffe6df" stroke="#2b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="m28 28 4 4 8-8" fill="none" stroke="#ff6b5b" stroke-width="3" stroke-linecap="round"/></svg><h3>Feedback to shipped</h3><p>I listen closely, take feedback well, and turn it into the next release quickly.</p></div>
+    <div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 6v8M22 30v8M6 22h8M30 22h8" stroke="#2fb985" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="22" r="7" fill="#dff6ec" stroke="#2b2340" stroke-width="2.5"/></svg><h3>Always learning</h3><p>Agile by habit. I pick up new tools fast, most recently AI agents, local LLMs and agentic workflows.</p></div>
+  </div>
+</div></section>
+
+<section class="band comm" id="community"><div class="wrap grid">
+  <a class="blog" href="https://fundaoffestivals.com">
+    <svg viewBox="0 0 300 170" aria-hidden="true">
+      <rect width="300" height="170" rx="18" fill="#fff4e0"/>
+      <g fill="#ffd76a" opacity=".55"><circle cx="40" cy="34" r="3"/><circle cx="262" cy="30" r="3"/><circle cx="230" cy="60" r="2"/><circle cx="70" cy="64" r="2"/></g>
+      <path d="M0,150 Q75,130 150,150 T300,150 V170 H0Z" fill="#ffe6df"/>
+      <ellipse cx="150" cy="140" rx="58" ry="8" fill="rgba(43,35,64,.1)"/>
+      <path d="M92,104 Q150,152 208,104 Z" fill="#d9482f"/>
+      <path d="M92,104 Q150,128 208,104" fill="none" stroke="#a8341f" stroke-width="3"/>
+      <path d="M110,113 q10,6 20,0 M140,118 q10,6 20,0 M170,113 q10,6 20,0" fill="none" stroke="#ffd76a" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M150,94 V106" stroke="#5a2a1a" stroke-width="3" stroke-linecap="round"/>
+      <path class="flame" d="M150,98 C138,84 144,66 150,52 C156,66 162,84 150,98Z" fill="#ffb02e"/>
+      <path class="flame" d="M150,96 C144,88 146,78 150,70 C154,78 156,88 150,96Z" fill="#fff1c9"/>
+    </svg>
+    <div><p class="bt">"Fun"da of Festivals</p><p class="bs">Discovering the fun in celebrating festivals</p></div>
+  </a>
+  <div>
+    <h2>Product manager on weekdays, community contributor on weekends</h2>
+    <p class="lead" style="margin-top:14px;color:#4d4560">During the week I build data products. On weekends I write, create and give back to my community, unpaid and just for the love of it.</p>
+    <div class="list">
+      <div><b>Blogger</b><p>I run <a href="https://fundaoffestivals.com">fundaoffestivals.com</a>. Festivals were my favorite part of growing up in India, and after moving to the US I learned our poojas by calling family back home. The blog records those traditions: festivals, festival recipes, vraths, my Hindi kavithas and a creative corner for decor.</p></div>
+      <div><b>MC</b><p>I anchor the Telugu Times Business Excellence Awards as the MC every year.</p></div>
+      <div><b>Organizing</b><p>I volunteer with the awards' organizing committee to put the event together.</p></div>
+      <div><b>Telugu Times</b><p>I help with community activities at Telugu Times, from events to interviewing awardees.</p></div>
+    </div>
+    <div class="links2" style="margin-top:20px"><a class="btn" href="https://fundaoffestivals.com">Visit fundaoffestivals.com</a><a class="pill" href="https://www.telugutimes.net">Telugu Times</a></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div><h2>Let's build the foundation your next product runs on.</h2><p class="edu" style="margin-top:16px">Open to Senior and mid-level PM roles in data platforms, ad tech, billing and FinOps, and AI products. Bay Area, remote or anywhere in the US.</p></div>
+  <div class="cta">
+    <a class="mail" href="mailto:cvnagasravya@gmail.com">cvnagasravya@gmail.com</a>
+    <div class="links2"><button class="btn" id="copy" type="button">Copy email</button><a class="btn li" href="https://www.linkedin.com/search/results/people/?keywords=Naga%20Sravya">Connect on LinkedIn</a></div>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>Naga Sravya · Technical Data Product Manager</span><span>M.S. Computer Science · CSPO · CCNA</span></div></footer>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- day-in-the-life scene: rooms, focus time and checklists ---------- */
+const L={
+ client:{skin:'#e0a07e',hair:'long',hc:'#4a2c22',top:'#ffffff',jacket:'#c9a27c',bottom:'#3d3a4a',skirt:1},
+ am:{skin:'#8d5a3b',hair:'short',hc:'#1f1a1a',top:'#ffffff',jacket:'#55607a',bottom:'#2e3b55'},
+ exec:{skin:'#e8b392',hair:'short',hc:'#8e8e96',top:'#ffffff',jacket:'#1f2a44',tie:'#c0392b',bottom:'#1f2a44'},
+ fin:{skin:'#a8704f',hair:'long',hc:'#1f1a1a',top:'#ffffff',jacket:'#6e3f63',bottom:'#3d3a4a',skirt:1,glasses:1},
+ eng:{skin:'#8d5a3b',hair:'short',hc:'#1f1a1a',hoodie:'#5f6b7d',bottom:'#2e3b55'},
+ ds:{skin:'#f1c6a5',hair:'bun',hc:'#b5651d',top:'#ffffff',jacket:'#2f7f7b',bottom:'#3d3a4a',skirt:1,glasses:1},
+ legal:{skin:'#c68863',hair:'short',hc:'#2b2340',top:'#ffffff',jacket:'#2b2b33',tie:'#7a1f2b',bottom:'#2b2b33'},
+ partner:{skin:'#d39a74',hair:'curly',hc:'#2a1a18',polo:'#c8643c',lanyard:1,bottom:'#4a4f63'},
+ revops:{skin:'#e8b392',hair:'long',hc:'#6b3e26',top:'#ffffff',jacket:'#3f5f4f',bottom:'#3d3a4a',skirt:1},
+ beng:{skin:'#c68863',hair:'curly',hc:'#1f1a1a',hoodie:'#3d4a63',bottom:'#2e3b55',glasses:1}
+};
+const ME={skin:'#a5694f',hair:'bun',hc:'#2a1a18',top:'#ffffff',jacket:'#a9cdef',bottom:'#a9cdef',fitted:1,heels:1,earrings:1,laptop:1};
+const ROOMS=[
+ {n:'Client room',bg:'#fdebe7',c:'#d9482f',ppl:['client','am']},
+ {n:'My desk (focus time)',bg:'#ebe8fc',c:'#6a5ae0',desk:1},
+ {n:'Boardroom',bg:'#fdf3d6',c:'#a87400',ppl:['exec','fin']},
+ {n:'Eng and DS lab',bg:'#ddf2f0',c:'#1f7f7b',ppl:['eng','ds']},
+ {n:'Legal and partners',bg:'#e9edf4',c:'#4f5c73',ppl:['legal','partner']},
+ {n:'Billing and RevOps',bg:'#e1f4e9',c:'#1f8a5f',ppl:['beng','revops']}
+];
+const VISITS=[
+ {r:0,t:'Discovery with clients and account managers',ask:"What's missing in your reports?",take:'Requirements captured',items:['Ran a client feedback loop','Found the reporting gaps','Validated what drives renewals and ad spend'],key:'Every product I build starts with a real client problem.'},
+ {r:1,t:'Focus time: product requirements and tools',ask:'Focus time: writing the PRD',take:'PRD done, new agent live',items:['Wrote the PRD from client feedback','Defined schemas, metrics and dashboard UX','Built an AI agent that digests client feedback'],key:'A crisp brief saves weeks of rework.'},
+ {r:2,t:'Strategy with executives and Finance',ask:'What are the margins telling us?',take:'Vision and strategy set',items:['Shared margin, spend and revenue reporting','Set the product vision and strategy','Reviewed market shifts: privacy, CTV, AI buying'],key:'Every product has to grow revenue and protect margin.'},
+ {r:1,t:'Focus time: roadmap and AI tools',ask:'Focus time: roadmap and team tools',take:'Roadmap ranked, tool shipped',items:['Ranked the roadmap by ROI','Balanced platform bets against client asks','Automated a small tool the team uses daily'],key:'One roadmap, ranked by impact, shared with everyone.'},
+ {r:3,t:'Build with engineering and data science',ask:"Here's the plan, and the why",take:'Pipelines unified, models scoped',items:['Unified multi-DSP campaign pipelines','Cut ingestion time and compute cost','Scoped LLM insights and forecasting with ACR and identity data'],key:'Engineers build best when they know the why.'},
+ {r:4,t:'Clearing the path with Legal, InfoSec and partners',ask:'Is it compliant? Is it worth it?',take:'Cleared and partner-ready',items:['Designed privacy-safe data clean rooms','Cleared restricted ad categories on DSPs','Aligned GAM, DV360 and Simpli.fi API specs and SLAs'],key:'The right guardrails are what let us say yes.'},
+ {r:5,t:'Billing and revenue with Finance and RevOps',ask:'Does every dollar reconcile?',take:'Billed, invoiced, collected',items:['Reconciled delivery to invoice in NetSuite','Tracked spent vs billed vs invoiced vs collected','Turned pricing and agency fees into billing rules'],key:"If we can't bill it and collect it, we're not done."}
+];
+const NV=VISITS.length,TOTAL=VISITS.reduce((a,v)=>a+v.items.length,0);
+const town=document.getElementById('town'),bar=document.getElementById('bar'),solvedEl=document.getElementById('solved'),nowc=document.getElementById('nowc');
+let rt=ROOMS.map(()=>0),R=[],sc=1,me={x:0,y:0,face:1},vi=0,ticks=0,doneN=0,phase='intro',pt=0,over=null,stars=[],G={},seated=false;
+
+function hairBack(o){
+ if(o.hair==='long')return `<path d="M-11,-99 Q-12,-111 0,-111 Q12,-111 11,-99 L12.5,-80 Q0,-77 -12.5,-80 Z" fill="${o.hc}"/>`;
+ if(o.hair==='bun')return `<circle cx="0" cy="-109" r="5.5" fill="${o.hc}"/>`;
+ return '';
+}
+function hairFront(o){
+ if(o.hair==='curly')return `<g fill="${o.hc}">${[[-8,-102],[-5,-107],[0,-109],[5,-107],[8,-102]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.2"/>`).join('')}</g>`;
+ return `<path d="M-9.6,-97 Q-10.5,-108.5 0,-108.5 Q10.5,-108.5 9.6,-97 Q7,-104 ${o.hair==='short'?'0,-103.5':'-1,-104'} Q-6,-103.5 -9.6,-97 Z" fill="${o.hc}"/>`;
+}
+function fig(o,walk,noLegs){
+ const sleeve=o.jacket||o.hoodie||o.polo||o.top,shirt=o.hoodie||o.polo||o.top;
+ const shoe=x=>o.heels?`<path d="M${x-3},-4 h7 l1.5,4 h-3 l-1,-2 h-3 Z" fill="#c98d7a"/>`:`<ellipse cx="${x+1.5}" cy="-1.5" rx="5.5" ry="2.8" fill="#26222e"/>`;
+ const leg=(x,id)=>{const body=o.skirt?`<rect x="${x-3}" y="-32" width="6" height="30" rx="3" fill="${o.skin}"/>`:`<rect x="${x-4}" y="-47" width="8" height="${o.heels?43:45}" rx="3.5" fill="${o.bottom}"/>`;
+  return `<g ${id?`id="${id}"`:''}>${body}${shoe(x)}</g>`};
+ const arm=(x,id,extra)=>`<g ${id?`id="${id}"`:''}><rect x="${x-3}" y="-80" width="6.5" height="32" rx="3.2" fill="${sleeve}"/><circle cx="${x+.2}" cy="-47" r="3.2" fill="${o.skin}"/>${extra||''}</g>`;
+ let h=noLegs?'':`<ellipse cx="0" cy="0" rx="17" ry="3.6" fill="rgba(43,35,64,.12)"/>`;
+ h+=hairBack(o);
+ if(!noLegs){h+=leg(-5,walk&&'lgA')+leg(5,walk&&'lgB');if(o.skirt)h+=`<path d="M-12.5,-48 H12.5 L14.5,-28 H-14.5 Z" fill="${o.bottom}"/>`}
+ h+=arm(-16,walk&&'amB');
+ if(o.fitted){
+  h+=`<path d="M-13,-82 H13 L11,-62 L10.5,-56 L14,-42 H-14 L-10.5,-56 L-11,-62 Z" fill="${o.jacket}"/>`;
+  h+=`<path d="M-4.5,-82 L4.5,-82 L0,-64 Z" fill="${shirt}"/><path d="M-4.5,-82 L-1,-70 L-6,-66 M4.5,-82 L1,-70 L6,-66" fill="none" stroke="rgba(40,70,110,.35)" stroke-width="1.2" stroke-linejoin="round"/><circle cx="0" cy="-58" r="1.3" fill="#e8b84a"/><path d="M-10.5,-56 H10.5" stroke="rgba(40,70,110,.18)" stroke-width="1"/>`;
+ }else{
+  h+=`<rect x="-13" y="-82" width="26" height="38" rx="7" fill="${o.jacket||shirt}"/>`;
+  if(o.jacket)h+=`<path d="M-5,-82 L5,-82 L0,-62 Z" fill="${shirt}"/><path d="M-5,-82 L0,-62 L5,-82" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.2"/><circle cx="0" cy="-55" r="1.2" fill="rgba(0,0,0,.35)"/>`;
+ }
+ if(o.tie)h+=`<path d="M0,-81 L-2.4,-77 L0,-63 L2.4,-77 Z" fill="${o.tie}"/>`;
+ if(o.hoodie)h+=`<path d="M-8,-83 Q0,-76 8,-83" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="3"/><path d="M-3,-79 v8 M3,-79 v8" stroke="#fff" stroke-width="1.2"/><path d="M-8,-54 H8" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/>`;
+ if(o.polo)h+=`<path d="M-5,-82 L0,-77 L5,-82" fill="#fff"/>`;
+ if(o.lanyard)h+=`<path d="M-5,-82 L0,-66 L5,-82" fill="none" stroke="#2b2340" stroke-width="1.3"/><rect x="-3.5" y="-67" width="7" height="9" rx="1.2" fill="#fff" stroke="#2b2340" stroke-width=".8"/>`;
+ const lap=o.laptop&&!noLegs?`<rect x="13" y="-56" width="16" height="11" rx="1.5" fill="#7c6cf2" transform="rotate(-10 21 -50)"/>`:'';
+ h+=arm(16,walk&&'amA',lap);
+ h+=`<rect x="-3" y="-89" width="6" height="8" fill="${o.skin}"/><ellipse cx="0" cy="-97" rx="9" ry="10.5" fill="${o.skin}"/>`;
+ h+=hairFront(o);
+ h+=`<circle cx="-3.4" cy="-96.5" r="1.15" fill="#2b2340"/><circle cx="3.4" cy="-96.5" r="1.15" fill="#2b2340"/><path d="M-2.6,-91.6 q2.6,1.7 5.2,0" fill="none" stroke="#2b2340" stroke-width="1.2" stroke-linecap="round"/>`;
+ if(o.glasses)h+=`<g fill="none" stroke="#2b2340" stroke-width="1"><circle cx="-3.5" cy="-96.5" r="2.7"/><circle cx="3.5" cy="-96.5" r="2.7"/><path d="M-.8,-96.6 h1.6"/></g>`;
+ if(o.earrings)h+=`<circle cx="-9" cy="-93" r="1.3" fill="#e8b84a"/><circle cx="9" cy="-93" r="1.3" fill="#e8b84a"/>`;
+ return h;
+}
+function seatedMe(){
+ return `<rect x="-17" y="-66" width="5" height="40" rx="2" fill="#6b7a8f"/><rect x="-15" y="-30" width="24" height="5" rx="2" fill="#6b7a8f"/><path d="M-4,-25 v22 M-10,-3 h12" stroke="#6b7a8f" stroke-width="2.5"/>
+ <rect x="-6" y="-35" width="26" height="9" rx="4" fill="${ME.bottom}"/><rect x="14" y="-30" width="7" height="27" rx="3.2" fill="${ME.bottom}"/><path d="M14,-4 h8 l1.5,4 h-3 l-1,-2 h-5.5 Z" fill="#c98d7a"/>
+ <g transform="translate(0,14)">${fig(ME,false,true)}</g>`;
+}
+function deskProp(){
+ return `<rect x="-2" y="-50" width="56" height="4" rx="2" fill="#c9c2e2"/><rect x="44" y="-46" width="4" height="46" fill="#c9c2e2"/>
+ <rect x="18" y="-76" width="32" height="22" rx="3" fill="#2b2340"/><rect x="21" y="-73" width="26" height="16" rx="1.5" fill="#fff"/>
+ <path d="M24,-69 h14 M24,-65 h18 M24,-61 h10" stroke="#7c6cf2" stroke-width="1.6" stroke-linecap="round"/><rect x="31" y="-54" width="6" height="4" fill="#2b2340"/>
+ <rect x="2" y="-56" width="12" height="6" rx="1" fill="#fff" stroke="#c9c2e2"/><path d="M4,-52 h8" stroke="#7c6cf2" stroke-width="1"/>`;
+}
+function bubble(text,ok){const w=Math.round(text.length*7.2+30);
+ return {w,h:38,html:`<rect x="0" y="0" width="${w}" height="38" rx="14" fill="#fff" stroke="${ok?'#2fb985':'#7c6cf2'}" stroke-width="2.5"/><text x="${w/2}" y="25" text-anchor="middle">${esc(text)}</text>`}}
+function layout(){
+ const W=town.clientWidth,H=town.clientHeight;if(!W||!H)return;
+ const narrow=W<640;
+ if(!narrow){const pad=16,rw=(W-2*pad)/6,roof=62,floor=H-26;sc=Math.max(.85,Math.min(1.25,rw/150));
+  R=ROOMS.map((r,i)=>({x:pad+i*rw,w:rw,top:roof,floor}));}
+ else{const rw=(W-36)/2,rh=200,gap=56;sc=.9;
+  R=ROOMS.map((r,i)=>{const top=gap+Math.floor(i/2)*(rh+gap);return{x:12+(i%2)*(rw+12),w:rw,top,floor:top+rh}});}
+ let h='<defs><radialGradient id="aig" cx=".35" cy=".35"><stop offset="0" stop-color="#b9adfb"/><stop offset="1" stop-color="#5b4bd8"/></radialGradient></defs>';
+ R.forEach((b,i)=>{const r=ROOMS[i],hgt=b.floor-b.top,door=b.floor-120*sc;
+  h+=`<rect x="${b.x}" y="${b.top}" width="${b.w}" height="${hgt}" fill="${r.bg}"/>`;
+  h+=`<rect x="${b.x}" y="${b.floor}" width="${b.w}" height="6" fill="#e2dcf0"/>`;
+  h+=`<text x="${b.x+b.w/2}" y="${b.top+20}" text-anchor="middle" class="room" style="fill:${r.c}">${esc(r.n)}</text>`;
+  const bx=b.x+10,by=b.top+32;
+  h+=`<g id="bd${i}"><rect x="${bx}" y="${by}" width="52" height="44" rx="4" fill="#fff" stroke="${r.c}" stroke-width="1.5"/>${[0,1,2].map(k=>`<rect class="bx" x="${bx+6}" y="${by+7+k*12}" width="8" height="8" rx="2" fill="#fff" stroke="#b8b0d4"/><path d="M${bx+18},${by+11+k*12} h${26-k*5}" stroke="#d6d0e8" stroke-width="2.5" stroke-linecap="round"/>`).join('')}<g class="tk"></g></g>`;
+  if(r.desk){h+=`<g transform="translate(${b.x+b.w*.6},${b.floor}) scale(${sc})">${deskProp()}</g>`;
+   const ax=b.x+b.w-30,ay=b.top+58;
+   h+=`<g transform="translate(${ax},${ay})"><circle class="halo" r="21" fill="#c9bff7"/><g class="spin"><circle r="16" fill="none" stroke="#7c6cf2" stroke-width="2" stroke-dasharray="4 5"/><circle cx="16" cy="0" r="2.6" fill="#f0563f"/></g><circle r="11.5" fill="url(#aig)"/><text y="4" text-anchor="middle" class="ait">AI</text></g><text id="aitask" x="${b.x+b.w-8}" y="${ay+38}" text-anchor="end" class="aitask"></text>`;}
+  else h+=r.ppl.map((k,j)=>`<g transform="translate(${b.x+b.w-20*sc-j*30*sc},${b.floor}) scale(${sc})">${fig(L[k],false)}</g>`).join('');
+  h+=`<rect class="hit" data-i="${i}" x="${b.x}" y="${b.top}" width="${b.w}" height="${hgt}" fill="transparent" tabindex="0" role="button" aria-label="Send Sravya to the ${esc(r.n)}"/>`;
+ });
+ if(!narrow){const b0=R[0],bn=R[5];
+  h+=`<path d="M${b0.x},${b0.top} H${bn.x+bn.w}" stroke="#cfc8e6" stroke-width="5" stroke-linecap="round"/>`;
+  h+=R.map((b,i)=>`<path d="M${b.x},${b.top} V${i?b.floor-122*sc:b.floor}" stroke="#cfc8e6" stroke-width="4"/>`).join('')+`<path d="M${bn.x+bn.w},${bn.top} V${bn.floor}" stroke="#cfc8e6" stroke-width="4"/>`;
+ }else h+=R.map(b=>`<rect x="${b.x}" y="${b.top}" width="${b.w}" height="${b.floor-b.top}" fill="none" stroke="#cfc8e6" stroke-width="3" rx="4"/>`).join('');
+ h+=`<g id="tb"></g><g id="stars"></g><g id="me"><g id="walkG">${fig(ME,true)}</g><g id="sitG" style="display:none">${seatedMe()}</g></g><g id="mb"></g>`;
+ town.innerHTML=h;
+ G={W,H,me:town.querySelector('#me'),walkG:town.querySelector('#walkG'),sitG:town.querySelector('#sitG'),tb:town.querySelector('#tb'),mb:town.querySelector('#mb'),st:town.querySelector('#stars'),lgA:town.querySelector('#lgA'),lgB:town.querySelector('#lgB'),amA:town.querySelector('#amA'),amB:town.querySelector('#amB')};
+ const sp=spot(phase==='run'?fromR:VISITS[vi].r);me.x=sp.x;me.y=sp.y;
+ boards();
+ if(phase==='intro')say("Hi, I'm Sravya. Let's start with clients!");else if(phase==='done')say('Back to clients. Repeat!');else bub();
+ render(0);aiTick(performance.now());
+}
+let fromR=0;
+function spot(r){const b=R[r];return ROOMS[r].desk?{x:b.x+b.w*.6-26*sc,y:b.floor}:{x:b.x+b.w*.42,y:b.floor}}
+function boards(){R.forEach((b,i)=>{const g=town.querySelector('#bd'+i+' .tk');if(!g)return;const n=rt[i];const bx=b.x+10,by=b.top+32;
+ g.innerHTML=Array.from({length:n},(_,k)=>`<rect x="${bx+6}" y="${by+7+k*12}" width="8" height="8" rx="2" fill="#2fb985"/><path d="M${bx+7.5},${by+11+k*12} l2,2 l3.5,-4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M${bx+18},${by+11+k*12} h${26-k*5}" stroke="#2fb985" stroke-width="2.5" stroke-linecap="round"/>`).join('')})}
+function place(g,b,cx,top){const x=Math.max(6,Math.min(G.W-b.w-6,cx-b.w/2));g.setAttribute('transform',`translate(${x},${Math.max(4,top-b.h-6)})`);g.innerHTML=b.html}
+function say(text){G.tb.innerHTML='';place(G.mb,bubble(text,true),me.x,R[0].top)}
+function bub(){G.mb.innerHTML='';const v=VISITS[vi],b=R[v.r],ok=ticks>=v.items.length;place(G.tb,bubble(ok?v.take:v.ask,ok),b.x+b.w/2,b.top)}
+function card(lead){const v=VISITS[vi],r=ROOMS[v.r];
+ nowc.innerHTML=`<p class="lbl">${esc(lead)}</p><h3><span class="chip" style="background:${r.c}">${esc(r.n)}</span> ${esc(v.t)}</h3><ul class="chk">${v.items.map((x,k)=>`<li class="${k<ticks&&lead!=='Heading to'?'ok':''}">${esc(x)}</li>`).join('')}</ul><p class="key"><b>Key takeaway:</b> ${esc(v.key)}</p>`}
+function meter(){bar.style.width=(doneN/TOTAL*100)+'%';solvedEl.textContent=doneN+' of '+TOTAL+' checklist items done'}
+function go(next){fromR=VISITS[vi].r;vi=next;ticks=0;rt[VISITS[next].r]=0;phase='run';pt=0;seated=false;boards();bub();card('Heading to')}
+function render(time){
+ const run=phase==='run',a=run?Math.sin(time/120)*20:0;
+ G.walkG.style.display=seated?'none':'';G.sitG.style.display=seated?'':'none';
+ G.lgA.setAttribute('transform',`rotate(${a} -5 -46)`);G.lgB.setAttribute('transform',`rotate(${-a} 5 -46)`);
+ G.amA.setAttribute('transform',`rotate(${-a*.8} 16 -78)`);G.amB.setAttribute('transform',`rotate(${a*.8} -16 -78)`);
+ const bob=run?-Math.abs(Math.sin(time/120))*2:0;
+ G.me.setAttribute('transform',`translate(${me.x},${me.y+bob}) scale(${seated?sc:me.face*sc},${sc})`);
+}
+const AIT=['My agent: feedback digest','My agent: data QA checks','My tool: roadmap scoring','My tool: billing alerts','My script: release notes'];let aiK=-1,aiD=null,aiFlash=0;
+function aiTick(time){const el=town.querySelector('#aitask');if(!el)return;if(time<aiFlash){if(el.textContent!=='New tool shipped ✓'){el.textContent='New tool shipped ✓';el.style.fill='#f0563f';aiK=-1}return}const cyc=2200,k=Math.floor(time/cyc)%AIT.length,d=(time%cyc)>cyc*.55;if(k!==aiK||d!==aiD||!el.textContent){aiK=k;aiD=d;el.textContent=AIT[k]+(d?' ✓':'…');el.style.fill=d?'#1f9e6f':'#5b4bd8'}}
+let last=0;
+function loop(time){
+ const dt=Math.min(50,time-(last||time));last=time;pt+=dt;
+ if(G.me){
+  if(phase==='intro'&&pt>2200){phase='work';pt=0;bub();card('Right now')}
+  else if(phase==='run'){const sp=spot(VISITS[vi].r),dx=sp.x-me.x,dy=sp.y-me.y,d=Math.hypot(dx,dy),v=.26*dt;
+   if(Math.abs(dx)>1)me.face=dx>0?1:-1;
+   if(d<=v){me.x=sp.x;me.y=sp.y;me.face=1;phase='work';pt=0;seated=!!ROOMS[VISITS[vi].r].desk;card('Right now')}else{me.x+=dx/d*v;me.y+=dy/d*v}}
+  else if(phase==='work'){const v=VISITS[vi];
+   if(ticks<v.items.length&&pt>900*(ticks+1)){ticks++;rt[v.r]=ticks;doneN++;boards();if(ROOMS[v.r].desk&&ticks===v.items.length)aiFlash=time+2400;meter();card('Right now');const b=R[v.r];stars.push({x:b.x+70,y:b.top+40+ticks*12,t:0});if(ticks===v.items.length)bub()}
+   if(pt>900*v.items.length+2200){let n;if(over!==null){n=over;over=null}else n=vi+1;if(n>=NV){phase='done';pt=0;say('Back to clients. Repeat!')}else go(n)}}
+  else if(phase==='done'&&pt>2600){doneN=0;rt=rt.map(()=>0);meter();go(0)}
+  aiTick(time);
+  stars=stars.filter(s=>(s.t+=dt)<900);
+  G.st.innerHTML=stars.map(s=>{const k=s.t/900;return `<text x="${s.x}" y="${s.y-k*26}" opacity="${1-k}" style="fill:#1f9e6f;font-size:13px">done</text>`}).join('');
+  render(time);
+ }
+ requestAnimationFrame(loop);
+}
+card('Starting with');
+const roT=new ResizeObserver(layout);roT.observe(town);
+const pick=i=>{const k=VISITS.findIndex((v,j)=>v.r===i&&j!==vi)>=0?VISITS.findIndex((v,j)=>v.r===i&&j!==vi):VISITS.findIndex(v=>v.r===i);if(phase==='run'){fromR=VISITS[vi].r;vi=k;ticks=0;bub();card('Heading to')}else over=k};
+town.addEventListener('click',e=>{const g=e.target.closest('.hit');if(g)pick(+g.dataset.i)});
+town.addEventListener('keydown',e=>{const g=e.target.closest('.hit');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+g.dataset.i)}});
+if(!reduce)requestAnimationFrame(loop);
+
+/* ---------- how my work connects ---------- */
+const BUCKETS=[
+ {id:'plat',label:'Data platforms',q:"Data we already collect should earn its keep. No export ships without a price.",so:'I defined a data platform MVP that turns data we already onboard and export for free into a paid, self-serve product. It has four layers: intake to bring data in, a refinery that cleans and scores it, paid delivery through custom feeds, a data API and file drops, and a foundation of sign-in, data rights, privacy and billing. Every feature had to pass seven tests, from revenue and reuse to security and measurability, and anything that failed waited for a later release.',m:[['12','MVP features scoped, 9 of them client-facing'],['7','tests every feature had to pass']],ex:{t:'Data product MVP',rows:[['Intake','data in'],['Refinery','cleaned and scored'],['Paid delivery','feeds, API, file drop'],['Foundation','access, privacy, billing']],foot:'From free exports to a self-serve product.',stamp:'Monetized'}},
+ {id:'obs',label:'Campaign data observability',q:'Every campaign, every DSP, one view of the data.',so:'A client launches a campaign and it runs across DSPs and channels: display, YouTube, social and search. I build the platform that brings all of that delivery data home, together with special metrics like offline conversions, ACR and lift, and processes it at scale.',m:[['~50%','lower data processing cost after moving to GCP'],['17%','fewer manual software patches']],ex:{t:'Daily data intake',rows:[['DSP delivery data','collected'],['Offline conversions','matched'],['ACR exposure','joined'],['Lift results','attached']],foot:'All sources in one place, ready to process.'}},
+ {id:'trust',label:'Trusted data and guardrails',q:"If the data isn't trusted, nothing built on it is.",so:'Before data reaches a client or an invoice, it passes automated schema validation and data guardrails. I partnered with Legal so restricted ad categories could be monetized safely across regions.',m:[['0','regulatory compliance exposure'],['Auto','schema validation on every load']],ex:{t:'Guardrail check',rows:[['Schema','passed'],['Duplicates','removed'],['Restricted category rules','applied'],['Late data','flagged',1]],foot:'Only clean data moves on.',stamp:'Trusted'}},
+ {id:'prod',label:'Data feature products',q:'Data only matters when a client can act on it.',so:'On top of trusted data we build LLM systems and data feature products, from ML insights on ACR data to identity and a new ACR metric. Clients see them on their dashboards or get the data points through direct feeds.',m:[['12%','lift in reporting dashboard adoption'],['New','ACR measurement metric introduced']],ex:{t:'Dashboard insight',rows:[['Reach and frequency','updated'],['Performance lift','measured'],['Suggested next step','ready'],['Client feed','delivered']],foot:'Insights a client can act on today.'}},
+ {id:'int',label:'Third-party ad integrations',q:'Clients buy across many channels. I bring those channels into one platform.',so:'I owned the roadmap for third-party ad integrations behind our digital ad products: display through Google Ad Manager, YouTube ads through DV360, social through Facebook and Instagram, search (SEM), restricted ad categories, and CTV across Madhive, TTD and Simpli.fi. Each one was scoped by build effort and ROI against client demand. On the revenue side, NetSuite is the integration that turns delivery into invoices.',m:[['29%','YoY growth in display and social product revenue'],['7%','platform adoption lift across clients in 2026']],ex:{t:'Integration checklist',rows:[['Display · Google Ad Manager','live'],['YouTube ads · DV360','live'],['Social · Facebook and Instagram','live'],['Search · SEM','live'],['Restricted ad categories','live'],['Invoicing · NetSuite','synced'],['CTV · Madhive, TTD and Simpli.fi','live']],foot:'One platform, every channel clients buy.'}},
+ {id:'bill',label:'Billing tools',q:"At the end of the day, if we can't bill our clients and bring the revenue in, we're not making any money.",so:'Once the data is in, billing rules built from client contracts take over. I built in-house tools that run billing dry runs first, so issues get caught before anything reaches a client.',m:[['98%','fewer manual RevOps tasks'],['12%','fewer data-processing billing errors']],ex:{t:'Billing dry run',rows:[['Contract billing rules','loaded'],['Delivery matched to line items','done'],['Variances','flagged for review',1],['Ready to invoice','yes']],foot:'Caught early, billed right.'}},
+ {id:'rev',label:'Invoicing and revenue',q:"An invoice isn't revenue until it's collected.",so:'Billing tools connect to NetSuite, our third-party ERP integration, where invoices are generated automatically. Then we track what is collected against what is invoiced, so Finance always knows where the revenue stands.',m:[['30%','faster invoice creation'],['98%','less manual RevOps work']],ex:{t:'Invoice',rows:[['Invoice generated in NetSuite','auto'],['Sent to client','on time'],['Payment received','matched'],['Collected vs invoiced','tracked']],foot:'Billed accurately, collected and reported.',stamp:'Collected'}}
+];
+const NODES=[
+ {id:'client',b:'obs',u:0,v:.13,l:['Client launches','a campaign'],c:'#ffb4a8'},
+ {id:'dsp',b:'int',u:.17,v:.13,l:['DSPs'],s:['Madhive · TTD · GAM','DV360 · Facebook','Instagram · Simpli.fi'],c:'#b9adfb',r:14},
+ {id:'spec',b:'obs',u:.17,v:.84,l:['Special metrics'],s:['Offline conversions','ACR · lift'],c:'#b9adfb',r:14},
+ {id:'guard',b:'trust',u:.36,v:.5,l:['Data','guardrails'],c:'#7c6cf2',r:17},
+ {id:'proc',b:'plat',u:.52,v:.5,l:['Data','processing'],c:'#2b2340',r:22},
+ {id:'prodn',b:'prod',u:.71,v:.13,l:['LLM systems and','data features'],c:'#ff8f82',r:16,above:1},
+ {id:'dash',b:'prod',u:.97,v:.13,l:['Client dashboards','and feeds'],c:'#ff6b5b',r:16},
+ {id:'dry',b:'bill',u:.7,v:.84,l:['Billing rules','and dry runs'],c:'#7fd9b4',r:15},
+ {id:'inv',b:'rev',u:.85,v:.84,l:['NetSuite','invoices'],c:'#2fb985',r:15},
+ {id:'col',b:'rev',u:1,v:.84,l:['Collected','vs invoiced'],c:'#18855e',r:17}
+];
+const EDGES=[['client','dsp'],['dsp','guard'],['spec','guard'],['guard','proc'],['proc','prodn'],['prodn','dash'],['proc','dry',1],['dry','inv',1],['inv','col',1]];
+const ROUTES=[['client','dsp','guard','proc','prodn','dash'],['spec','guard','proc','prodn','dash'],['client','dsp','guard','proc','dry','inv','col'],['spec','guard','proc','dry','inv','col']];
+const buckets=document.getElementById('buckets'),panel=document.getElementById('panel'),svg=document.getElementById('pipe'),flow=document.getElementById('flow');
+let active='plat';
+buckets.innerHTML=BUCKETS.map(b=>`<button type="button" data-b="${b.id}" aria-pressed="false">${esc(b.label)}</button>`).join('');
+function setB(id,fx){active=id;const b=BUCKETS.find(x=>x.id===id);
+ panel.innerHTML=`<div><blockquote>${esc(b.q)}</blockquote><p class="so">${esc(b.so)}</p><div class="three">${b.m.map(m=>`<div><p class="num">${esc(m[0])}</p><span>${esc(m[1])}</span></div>`).join('')}</div></div>
+ <div class="ex"><header><div><b>${esc(b.ex.t)}</b><br><small>${esc(b.label)}</small></div><small>Illustrative example</small></header>${b.ex.rows.map(r=>`<div class="row"><span>${esc(r[0])}</span><em${r[2]?' class="w"':''}>${esc(r[1])}</em></div>`).join('')}<p class="foot">${esc(b.ex.foot)}</p>${b.ex.stamp?`<span class="stamp">${esc(b.ex.stamp)}</span>`:''}</div>`;
+ if(fx&&!reduce){panel.classList.remove('flash');void panel.offsetWidth;panel.classList.add('flash')}
+ buckets.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===id));
+ svg.querySelectorAll('.node').forEach(n=>n.classList.toggle('on',n.dataset.b===id));
+ flow.querySelectorAll('button').forEach(n=>n.classList.toggle('on',n.dataset.b===id));}
+buckets.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setB(b.dataset.b,1)});
+/* phone flow list */
+const fb=n=>`<button type="button" data-b="${n.b}"><span class="dot" style="background:${n.c}"></span><span><b>${esc(n.l.join(' '))}</b>${n.s?`<span>${esc(n.s.join(' · '))}</span>`:''}</span></button>`;
+const N=id=>NODES.find(n=>n.id===id);
+flow.innerHTML=`<div class="col">${fb(N('client'))}<div class="arrow"></div>${fb(N('dsp'))}${fb(N('spec'))}<div class="arrow"></div>${fb(N('guard'))}<div class="arrow"></div>${fb(N('proc'))}<div class="arrow"></div>
+ <div class="lanes"><div class="lane"><p>Products</p>${fb(N('prodn'))}<div class="arrow"></div>${fb(N('dash'))}</div><div class="lane bill"><p>Billing (dotted line)</p>${fb(N('dry'))}<div class="arrow"></div>${fb(N('inv'))}<div class="arrow"></div>${fb(N('col'))}</div></div></div>`;
+flow.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setB(b.dataset.b,1)});
+let routes=[],bad=[],pg=null,P={};
+function draw(){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const L=82,R=78,T=62,B=92;
+ P={};NODES.forEach(n=>P[n.id]={x:L+n.u*(W-L-R),y:T+n.v*(H-T-B)});
+ const seg=(a,b)=>`C${(a.x+b.x)/2},${a.y} ${(a.x+b.x)/2},${b.y} ${b.x},${b.y}`;
+ let h=`<circle cx="${P.proc.x}" cy="${P.proc.y}" r="80" fill="#e6e0ff"/>`;
+ h+=EDGES.map(([a,b,d])=>`<path d="M${P[a].x},${P[a].y}${seg(P[a],P[b])}" fill="none" stroke="${d?'#2fb985':'#b3a7f5'}" stroke-width="${d?3:4}" ${d?'stroke-dasharray="2 9"':''} stroke-linecap="round"/>`).join('');
+ h+='<g fill="none" stroke="none">'+ROUTES.map((r,i)=>`<path class="rt" data-k="${i>1?1:0}" d="M${P[r[0]].x},${P[r[0]].y}${r.slice(1).map((id,k)=>seg(P[r[k]],P[id])).join('')}"/>`).join('')
+  +['client','spec'].map(s=>{const st=s==='client'?`M${P.client.x},${P.client.y}${seg(P.client,P.dsp)}${seg(P.dsp,P.guard)}`:`M${P.spec.x},${P.spec.y}${seg(P.spec,P.guard)}`;return `<path class="bd" d="${st}"/>`}).join('')+'</g><g id="pg"></g>';
+ h+=NODES.map(n=>{const p=P[n.id],r=n.r||13;const lines=n.l.length,sub=n.s||[];
+  let y0=n.above?p.y-r-14-(lines-1)*17:p.y+r+22;
+  const t=n.l.map((l,k)=>`<text x="${p.x}" y="${y0+k*17}" text-anchor="middle">${esc(l)}</text>`).join('')+sub.map((l,k)=>`<text class="sub" x="${p.x}" y="${y0+lines*17+k*16}" text-anchor="middle">${esc(l)}</text>`).join('');
+  return `<g class="node${n.b===active?' on':''}" data-b="${n.b}" tabindex="0" role="button" aria-label="${esc(n.l.join(' '))}"><circle class="ring" cx="${p.x}" cy="${p.y}" r="${r+7}" fill="none" stroke="#ff6b5b" stroke-width="3"/><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${n.c}"/><circle cx="${p.x-r*.3}" cy="${p.y-r*.3}" r="${r*.32}" fill="#fff" opacity=".45"/>${t}</g>`}).join('');
+ svg.innerHTML=h;
+ routes=[...svg.querySelectorAll('.rt')].map(p=>({p,len:p.getTotalLength(),k:+p.dataset.k}));
+ bad=[...svg.querySelectorAll('.bd')].map(p=>({p,len:p.getTotalLength()}));
+ pg=svg.querySelector('#pg');parts.forEach(q=>q.el=null);
+}
+let parts=[];
+const roP=new ResizeObserver(draw);roP.observe(svg);
+svg.addEventListener('click',e=>{const n=e.target.closest('.node');if(n)setB(n.dataset.b,1)});
+svg.addEventListener('keydown',e=>{const n=e.target.closest('.node');if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setB(n.dataset.b,1)}});
+let lastP=0,acc=0;
+function tick(now){
+ const dt=Math.min(64,now-(lastP||now));lastP=now;acc+=dt;
+ if(routes.length&&acc>170){acc=0;const isBad=Math.random()<.12,pool=isBad?bad:routes;parts.push({bad:isBad,i:Math.floor(Math.random()*pool.length),t:0,sp:isBad?.0004:.00012+Math.random()*.00004,el:null})}
+ for(const q of parts){const r=(q.bad?bad:routes)[q.i];if(!r||!pg){q.t=2;continue}q.t+=q.sp*dt;
+  if(!q.el){q.el=document.createElementNS(NS,'circle');q.el.setAttribute('r',q.bad?4.5:4);pg.appendChild(q.el)}
+  const pt=r.p.getPointAtLength(Math.min(1,q.t)*r.len);q.el.setAttribute('cx',pt.x);q.el.setAttribute('cy',pt.y);
+  let col='#9b8cf0';if(q.bad){col='#e5484d';if(q.t>=1)q.el.setAttribute('opacity',Math.max(0,1-(q.t-1)*4))}
+  else if(pt.x>P.proc.x+4)col=r.k?(pt.x>=P.inv.x?'#18855e':'#2fb985'):'#ff6b5b';
+  q.el.setAttribute('fill',col)}
+ parts=parts.filter(q=>{const d=q.bad?q.t>1.25:q.t>=1;if(d&&q.el)q.el.remove();return!d});
+ requestAnimationFrame(tick);
+}
+setB('plat');
+if(!reduce)requestAnimationFrame(tick);
+
+/* ---------- counters, copy ---------- */
+const count=el=>{const to=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=performance.now();const step=n=>{const k=Math.min(1,(n-t0)/1300),e=1-(1-k)**3;el.textContent=pre+Math.round(to*e)+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+if(!reduce&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);count(en.target)}),{threshold:.4});
+ document.querySelectorAll('.num[data-to]').forEach(n=>io.observe(n))}
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('cvnagasravya@gmail.com');cp.textContent='Copied'}catch(e){cp.textContent='Email shown above'}setTimeout(()=>cp.textContent='Copy email',2200)});
+}
+</script>
+</body>
+</html>
